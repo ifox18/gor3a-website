@@ -173,6 +173,21 @@ a.w{color:inherit;display:block;text-decoration:none}
 .kc-steps h2{margin:4px 0 0;font-size:18px;font-weight:800;color:var(--ink);line-height:1.25}
 .kc-steps p{margin:0;font-size:14px;line-height:1.4;color:var(--soft)}
 .kc-small{margin:12px 0 0;text-align:center;font-size:13px;color:var(--soft)}
+@media(max-height:780px) and (max-width:700px){
+.kc-hero{display:grid;grid-template-columns:1fr auto;grid-template-areas:"t c" "s c";align-items:center;column-gap:6px;text-align:right;padding:4px 0 0}
+.kc-hero h1{grid-area:t;margin:0;font-size:30px;align-self:end;line-height:1.2}
+.kc-hero p{grid-area:s;font-size:15px;align-self:start;line-height:1.5}.kc-hero p b{display:block;white-space:nowrap}
+.kc-card{grid-area:c;width:min(44vw,180px)}
+.kc-steps{margin-top:12px;gap:10px}
+.kc-steps li{padding:8px 6px 10px}
+.kc-steps svg{width:62px;height:62px}
+.kc-steps h2{font-size:16px}
+.kc-steps p{font-size:13px}
+}
+.kc-more{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));translate:-50% 0;z-index:5;display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;background:var(--ye);color:#3a2a00;font:800 15px 'Baloo Bhaijaan 2',Tahoma,sans-serif;border:0;box-shadow:0 6px 18px rgba(0,0,0,.3);animation:kcmore 1.4s ease-in-out infinite;transition:opacity .3s}
+.kc-more svg{width:18px;height:18px}
+.kc-more.gone{opacity:0;pointer-events:none}
+@keyframes kcmore{50%{translate:-50% 6px}}
 .kc-form{margin-top:22px;background:var(--ink);color:#023a32;border-radius:22px;padding:18px 16px;display:grid;gap:12px}
 .kc-form h2{margin:0;text-align:center;font-size:24px;font-weight:800}
 .kc-form label{display:grid;gap:5px;font-weight:700;font-size:15px}
@@ -360,6 +375,7 @@ a.w{color:inherit;display:block;text-decoration:none}
       </li>
     </ol>
     <p class="kc-small">الهدية لحد 55 ج · والأختام ما بتنتهيش</p>
+    <button class="kc-more" type="button" id="kcmore" hidden>كمّل تحت واعمل كارتك <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
 
     <form class="kc-form" id="kcform" novalidate>
       <h2>اعمل كارتك دلوقتي</h2>
@@ -454,6 +470,10 @@ if(SR){mic.hidden=false;let rec=null;
 }
 let saved='fresh';try{saved=localStorage.getItem('g-tab')||'fresh'}catch(e){}
 setTab(panels[saved]?saved:'fresh');
+(()=>{const b=document.getElementById('kcmore'),f=document.querySelector('.kc-form');if(!b||!f)return;b.hidden=false;
+const upd=()=>{const r=f.getBoundingClientRect();b.classList.toggle('gone',scrollY>60||r.top<innerHeight-40)};
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);addEventListener('hashchange',()=>setTimeout(upd,50));setTimeout(upd,50);
+b.onclick=()=>f.scrollIntoView({behavior:'smooth',block:'start'});})();
 const route=()=>{const h=location.hash,v=h==='#menu'?'menu':h==='#card'?'card':'home';for(const id of ['home','menu','card'])document.getElementById(id).classList.toggle('on',id===v);window.scrollTo(0,0)};
 window.addEventListener('hashchange',route);route();
 // كارت جرعة sign-up: posted to the shop's admin server, which hands it to the cashier program on its next sync.
