@@ -39,7 +39,8 @@ img{max-width:100%;height:auto}
 .soc{display:flex;gap:16px;justify-content:center}
 .stage .soc{margin-top:clamp(14px,3vh,30px)}
 .home-soc{position:absolute;z-index:3;left:50%;bottom:max(16px,env(safe-area-inset-bottom));translate:-50% 0;gap:12px}
-.home-soc a{width:42px;height:42px}.home-soc svg{width:19px;height:19px}
+.home-soc a{width:42px;height:42px}
+.rx.home-rx{position:absolute;z-index:3;left:50%;translate:-50% 0;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 58px);margin:0!important;min-height:0;width:max-content;max-width:min(42vw,170px);text-align:center;font-size:13px}.home-soc svg{width:19px;height:19px}
 .stage .pay{margin-top:clamp(8px,2vh,20px)}
 .soc a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--ink);color:var(--ink);transition:background .2s,color .2s,transform .2s}
 .soc a:hover{background:var(--ink);color:var(--bg);transform:translateY(-3px)}
@@ -153,22 +154,25 @@ a.w{color:inherit;display:block;text-decoration:none}
 .sheet-close{min-height:48px;border:2px solid #023a32;border-radius:999px;background:transparent;color:#023a32;font:800 17px/1 'Baloo Bhaijaan 2',Tahoma,sans-serif;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.sheet{animation:none}}
 /* كارت جرعة: home link + its page (cartoon infographic and sign-up form). */
-.kc-link{display:flex;align-items:center;gap:10px;min-width:min(78vw,320px);min-height:52px;padding:6px 16px;border-radius:16px;background:var(--ye);color:#3a2a00;text-decoration:none;box-shadow:0 6px 0 #b98200;text-align:right;transition:transform .15s,box-shadow .15s}
-.kc-link:active{transform:translateY(4px);box-shadow:0 2px 0 #b98200}
+.kc-link{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px;min-width:min(78vw,320px);min-height:64px;padding:8px 26px;border-radius:999px;background:var(--ye);color:#3a2a00;text-decoration:none;box-shadow:0 8px 0 #b98200,0 16px 26px rgba(0,0,0,.22);text-align:right;transition:transform .15s,box-shadow .15s}
+.kc-link:active{transform:translateY(5px);box-shadow:0 3px 0 #b98200}
 .kc-link svg{width:40px;height:34px;flex:none}
-.kc-link span{display:grid;line-height:1.15}.kc-link b{font-size:19px;font-weight:800}.kc-link small{font-size:13px;font-weight:700;opacity:.85}
+.kc-link span{display:grid;line-height:1.15}.kc-link b{font-size:22px;font-weight:800}.kc-link small{font-size:13px;font-weight:700;opacity:.85}
 .kc{max-width:560px;margin:0 auto;padding:8px 16px 40px}
 .kc-hero{text-align:center;padding:8px 0 4px}
 .kc-card{width:min(64vw,250px);height:auto;rotate:-4deg;filter:drop-shadow(0 10px 14px rgba(0,0,0,.25));animation:kcfloat 5s ease-in-out infinite}
-@keyframes kcfloat{50%{translate:0 -6px;rotate:-1deg}}
-.kc-hero h1{margin:10px 0 0;font-size:36px;font-weight:800;color:var(--ink)}
+@keyframes kcfloat{0%,100%{translate:0 0;rotate:-4deg}25%{translate:0 -10px;rotate:-1deg}50%{translate:0 0;rotate:-5deg}75%{translate:0 -6px;rotate:-2deg}}
+.kc-hero h1{margin:10px 0 0;font-size:36px;font-weight:800;color:var(--ink);animation:kcin .6s .2s cubic-bezier(.2,1.6,.4,1) both}
+.kc-hero p{animation:kcin .6s .35s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes kcin{from{opacity:0;translate:0 16px;scale:.9}}
 .kc-hero p{margin:0;font-size:19px;color:var(--soft)}.kc-hero b{color:var(--ye)}
-.kc-steps{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px;counter-reset:kc}
-.kc-steps li{counter-increment:kc;position:relative;display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;background:color-mix(in srgb,var(--ink) 8%,transparent);border:2px solid color-mix(in srgb,var(--ink) 16%,transparent);border-radius:20px;padding:10px 14px 10px 10px}
-.kc-steps li::before{content:counter(kc);position:absolute;top:-10px;right:-6px;width:30px;height:30px;border-radius:50%;background:var(--or);color:#fff;font-weight:800;font-size:17px;display:grid;place-items:center;border:3px solid var(--bg)}
-.kc-steps svg{width:96px;height:96px}
-.kc-steps h2{margin:0;font-size:21px;font-weight:800;color:var(--ink)}
-.kc-steps p{margin:2px 0 0;font-size:15px;line-height:1.5;color:var(--soft)}.kc-steps b{color:var(--ink)}
+.kc-steps{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;counter-reset:kc}
+.kc-steps li{counter-increment:kc;position:relative;display:grid;justify-items:center;align-content:start;gap:2px;text-align:center;background:color-mix(in srgb,var(--ink) 8%,transparent);border:2px solid color-mix(in srgb,var(--ink) 16%,transparent);border-radius:20px;padding:12px 8px 14px}
+.kc-steps li::before{content:counter(kc);position:absolute;top:-9px;right:-5px;width:28px;height:28px;border-radius:50%;background:var(--or);color:#fff;font-weight:800;font-size:16px;display:grid;place-items:center;border:3px solid var(--bg)}
+.kc-steps svg{width:84px;height:84px}
+.kc-steps h2{margin:4px 0 0;font-size:18px;font-weight:800;color:var(--ink);line-height:1.25}
+.kc-steps p{margin:0;font-size:14px;line-height:1.4;color:var(--soft)}
+.kc-small{margin:12px 0 0;text-align:center;font-size:13px;color:var(--soft)}
 .kc-form{margin-top:22px;background:var(--ink);color:#023a32;border-radius:22px;padding:18px 16px;display:grid;gap:12px}
 .kc-form h2{margin:0;text-align:center;font-size:24px;font-weight:800}
 .kc-form label{display:grid;gap:5px;font-weight:700;font-size:15px}
@@ -188,35 +192,39 @@ a.w{color:inherit;display:block;text-decoration:none}
 .kc-done svg{width:110px;height:110px;animation:kcpop .5s cubic-bezier(.3,1.6,.6,1)}
 @keyframes kcpop{from{scale:.3;opacity:0}}
 .kc-done h2{margin:0;font-size:28px;color:var(--ink)}.kc-done p{margin:0 0 10px;color:var(--soft);font-size:16px;line-height:1.6}.kc-done b{color:var(--ye)}
-@media(min-width:760px){.kc{max-width:860px}.kc-steps{grid-template-columns:1fr 1fr}.kc-form{max-width:520px;margin-inline:auto}}
+@media(min-width:760px){.kc{max-width:860px}.kc-steps{grid-template-columns:repeat(4,1fr)}.kc-form{max-width:520px;margin-inline:auto}}
 @media(prefers-reduced-motion:reduce){.kc-card,.kc-done svg{animation:none}}
 /* Infographic motion: each step slides in when it scrolls into view, then its drawing keeps a small loop going. */
-.kc-js .kc-steps li{opacity:0;translate:0 28px;transition:opacity .5s ease,translate .6s cubic-bezier(.2,1.4,.4,1)}
-.kc-js .kc-steps li.seen{opacity:1;translate:0 0}
+.kc-js .kc-steps li{opacity:0;translate:0 40px;scale:.7;rotate:-6deg;transition:opacity .45s ease,translate .7s cubic-bezier(.2,1.6,.4,1),scale .7s cubic-bezier(.2,1.6,.4,1),rotate .7s cubic-bezier(.2,1.6,.4,1)}
+.kc-js .kc-steps li.seen{opacity:1;translate:0 0;scale:1;rotate:0deg}
+.kc-steps li.seen svg{animation:kcbob 3.2s ease-in-out infinite}.kc-steps li:nth-child(2).seen svg{animation-delay:-.8s}.kc-steps li:nth-child(3).seen svg{animation-delay:-1.6s}.kc-steps li:nth-child(4).seen svg{animation-delay:-2.4s}
+@keyframes kcbob{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -7px;rotate:3deg}}
+.kc-steps li:active{scale:.96;transition:scale .1s}
 .kc-steps li.seen::before{animation:kcbadge .5s .25s cubic-bezier(.3,1.8,.5,1) both}
 @keyframes kcbadge{from{scale:0}}
 .kc-steps svg *,.kc-card *{transform-box:fill-box;transform-origin:center}
 .kc-steps li.seen .kc-pop{animation:kcpopin .5s .45s cubic-bezier(.3,1.8,.5,1) both,kcnod 2.6s 1.2s ease-in-out infinite}
 @keyframes kcpopin{from{scale:0}}
-@keyframes kcnod{0%,70%,100%{rotate:0}80%{rotate:-12deg}90%{rotate:8deg}}
+@keyframes kcnod{0%,60%,100%{rotate:0;scale:1}70%{rotate:-22deg;scale:1.25}80%{rotate:16deg;scale:1.1}90%{rotate:-8deg}}
 .kc-steps li.seen .kc-type{animation:kctype 2.6s .6s ease-in-out infinite}
 @keyframes kctype{0%,100%{scale:1 1}50%{scale:.55 1}}
 .kc-steps li.seen .kc-stamp{animation:kcthump 2.4s .5s ease-in infinite}
-@keyframes kcthump{0%{scale:1.9;opacity:0}14%{scale:.9;opacity:1}22%{scale:1.06}30%,85%{scale:1;opacity:1}100%{scale:1;opacity:0}}
+@keyframes kcthump{0%{scale:2.6;opacity:0;rotate:-40deg}14%{scale:.8;opacity:1;rotate:0deg}22%{scale:1.15}30%,85%{scale:1;opacity:1}100%{scale:1;opacity:0}}
 .kc-steps li.seen .kc-lines{animation:kcblink 2.4s .5s infinite}
 @keyframes kcblink{0%,12%{opacity:0}18%,40%{opacity:1}55%,100%{opacity:0}}
 .kc-steps li .kc-dot{fill:#fff}
 .kc-steps li.seen .kc-dot{animation:kcfill 4.2s calc(.4s + var(--i)*.28s) infinite}
-@keyframes kcfill{0%{fill:#fff;scale:1}6%{fill:#F26A21;scale:1.35}12%,78%{fill:#F26A21;scale:1}86%,100%{fill:#fff}}
+@keyframes kcfill{0%{fill:#fff;scale:1}6%{fill:#F26A21;scale:1.6}12%,78%{fill:#F26A21;scale:1}86%,100%{fill:#fff}}
 .kc-steps li.seen .kc-gift,.kc-card .kc-gift{animation:kchop 4.2s 2.4s ease-in-out infinite}
-@keyframes kchop{0%,100%{translate:0 0;rotate:0}8%{translate:0 -10px;rotate:-8deg}16%{translate:0 0;rotate:6deg}22%{rotate:-3deg}28%{rotate:0}}
+@keyframes kchop{0%,100%{translate:0 0;rotate:0;scale:1}8%{translate:0 -18px;rotate:-14deg;scale:1.15}16%{translate:0 0;rotate:10deg;scale:.95}22%{rotate:-6deg;scale:1.05}28%{rotate:0;scale:1}}
 .kc-steps li.seen .kc-twinkle{animation:kctw 1.6s ease-in-out infinite alternate}
 @keyframes kctw{from{opacity:.25;scale:.8}to{opacity:1;scale:1.15}}
 .kc-steps li.seen .kc-flame{animation:kcflick .45s ease-in-out infinite alternate;transform-origin:50% 100%}
-@keyframes kcflick{from{scale:1 1;rotate:-6deg}to{scale:.85 1.15;rotate:6deg}}
-.kc-card circle[fill="#F26A21"]{animation:kcpopin .4s cubic-bezier(.3,1.8,.5,1) both}
-.kc-card circle[fill="#F26A21"]:nth-of-type(2){animation-delay:.15s}.kc-card circle[fill="#F26A21"]:nth-of-type(3){animation-delay:.3s}.kc-card circle[fill="#F26A21"]:nth-of-type(4){animation-delay:.45s}
-@media(prefers-reduced-motion:reduce){.kc-js .kc-steps li{opacity:1;translate:none}.kc-steps *,.kc-card *{animation:none!important}}
+@keyframes kcflick{from{scale:1 1;rotate:-12deg}to{scale:.8 1.3;rotate:12deg}}
+.kc-card circle[fill="#F26A21"]{animation:kcpopin .4s cubic-bezier(.3,1.8,.5,1) both,kcpulse 4s 1.5s ease-in-out infinite}
+@keyframes kcpulse{0%,100%{scale:1}5%{scale:1.3}10%{scale:1}}
+.kc-card circle[fill="#F26A21"]:nth-of-type(2){animation-delay:.15s,1.65s}.kc-card circle[fill="#F26A21"]:nth-of-type(3){animation-delay:.3s,1.8s}.kc-card circle[fill="#F26A21"]:nth-of-type(4){animation-delay:.45s,1.95s}
+@media(prefers-reduced-motion:reduce){.kc-hero h1,.kc-hero p{animation:none}.kc-js .kc-steps li{opacity:1;translate:none;scale:1;rotate:0deg}.kc-steps *,.kc-card *{animation:none!important}}
 
 /* Short phones: the payment buttons need room, so the spiral shrinks and the gaps tighten, keeping the رُوشتة line clear of the corner pictures. */
 @media (max-height:880px) and (max-width:600px){.mark{width:clamp(100px,24vw,140px)}.stage{gap:clamp(10px,1.8vh,18px);padding-bottom:clamp(90px,15vh,130px);box-sizing:border-box}.rx{margin-bottom:0}}
@@ -244,8 +252,8 @@ a.w{color:inherit;display:block;text-decoration:none}
     <a class="cta in" href="#menu" style="animation-delay:.9s">المنيو</a>
     <a class="kc-link in" href="#card" style="animation-delay:1s"><svg viewBox="0 0 52 44" aria-hidden="true"><rect x="4" y="18" width="44" height="24" rx="5" fill="#F26A21" stroke="#023a32" stroke-width="3.5"/><rect x="1" y="9" width="50" height="11" rx="4" fill="#F26A21" stroke="#023a32" stroke-width="3.5"/><path d="M26 9v33" stroke="#F6EBD3" stroke-width="5"/><path d="M26 9c-5-10-18-10-16-2 1 4 11 3 16 2zM26 9c5-10 18-10 16-2-1 4-11 3-16 2z" fill="#F6EBD3" stroke="#023a32" stroke-width="3" stroke-linejoin="round"/></svg><span><b>كارت جرعة</b><small>كل 7 أكواب، الكوباية الـ8 هدية</small></span></a>
     <div class="pay in" style="animation-delay:1.15s" role="group" aria-label="ادفع من موبايلك"><div class="pay-btns"><a href="https://ipn.eg/C/Q/fouadnabil14/instapay?ISIGN=23052603MEYCIQCQ/GGwGnbqNNh9NbVY1zjxRVy93IddkZZxaSN1EuuMNgIhAKaCoRGMSlKoJavf08xfvJ95HFe6sHAsv5hQ4ffWA5BV" data-pay="ipa" rel="noopener" aria-label="ادفع بإنستاباي"><svg class="pay-logo-ipa" viewBox="0 0 569.25 357" role="img" aria-label="إنستاباي"><path fill="#f48271" d="M143.41 0.04C163.33 0.07 183.25 0.11 203.17 0.02C224.26 36.73 245.16 73.58 266.42 110.2C224.21 147.24 181.91 184.55 139.74 221.66C137.7 223.49 136.46 223.88 133.68 223.81C114.87 223.77 96.11 223.79 77.3 223.79C120.25 185.87 163.37 148.01 206.36 110.13C185.37 73.45 164.1 36.87 143.41 0.04Z"/><path fill="#ef6823" d="M289.02 0C310.03 36.75 331 73.52 352.2 110.16C334.23 126.08 316.12 141.83 298.17 157.8C275.22 177.89 252.35 198.07 229.46 218.27C226.32 220.71 224.12 224.3 219.71 223.81C200.83 223.75 181.95 223.84 163.09 223.74C206.19 185.92 249.17 147.94 292.25 110.11C270.98 73.65 250.4 36.8 229.07 0.37C249.03 -0.39 269.07 0.33 289.02 0Z"/><path fill="#512873" d="M73.56 0.74C92.39 0.54 111.24 0.72 130.06 0.67C123.78 20.13 117.35 39.54 110.95 58.96C92.04 58.91 73.12 59.02 54.2 58.89C60.88 39.59 66.8 20.01 73.56 0.74Z"/><path fill="#7d569e" d="M387.61 0.69C423.53 0.6 459.5 0.72 495.42 0.63C506.64 0.32 517.99 1.72 528.81 4.69C545.04 9.45 559 20.76 565.22 36.75C571.6 52.94 568.65 71.68 562.9 87.65C546.66 134.75 497.39 167.88 448 168.04C415.8 168.18 383.59 168.07 351.37 168.04C345.32 186.62 339.19 205.17 333.14 223.75C314.19 223.82 295.26 223.75 276.31 223.77C283.82 201.85 290.66 179.7 298.17 157.8C316.12 141.83 334.23 126.08 352.2 110.16C391.72 110.18 431.35 110.23 470.87 110.13C486.66 110.04 501.85 99.87 506.96 84.75C509.23 78.09 509.95 71.03 504.92 65.41C499.57 59.53 492.36 59.02 484.88 58.93C433.4 59.03 381.92 58.84 330.44 59.02C349.53 39.64 368.24 19.76 387.61 0.69Z"/><path fill="#512873" d="M103.37 82.52C87.68 129.52 72.38 176.66 56.93 223.74C37.97 223.79 19.02 223.84 0.07 223.72C15.86 176.79 30.91 129.55 46.62 82.59C65.53 82.38 84.45 82.54 103.37 82.52Z"/><path fill="#512873" d="M25.06 279.73C31.65 279.64 38.22 279.64 44.79 279.62C36.15 305.16 28.02 330.86 19.44 356.42C12.96 356.43 6.48 356.43 0 356.4C8.33 330.84 16.83 305.32 25.06 279.73Z"/><path fill="#512873" d="M65.16 280.1C68.34 280.99 70.06 283.31 71.84 285.9C79.57 297.7 87.1 309.64 95.01 321.32C99.38 307.38 104.02 293.52 108.62 279.64C115.19 279.66 121.77 279.66 128.34 279.7C120.42 302.14 113.59 324.99 105.83 347.49C103.98 352.87 99.05 358.07 92.88 356.75C89.56 355.34 87.21 352.82 85.22 349.88C77.49 338.11 70.01 326.17 62.09 314.53C57.52 328.51 53.04 342.52 48.3 356.45C41.79 356.43 35.29 356.43 28.77 356.4C34.97 337.48 41.21 318.58 47.41 299.68C48.85 295.34 50.04 290.76 52.04 286.65C54.5 281.87 59.74 278.73 65.16 280.1Z"/><path fill="#512873" d="M154.67 279.78C174.22 279.45 193.82 279.84 213.39 279.61C206.98 286.23 200.53 292.82 194.24 299.54C179.86 299.72 165.46 299.44 151.07 299.63C147.26 299.86 144.89 300.9 145.47 305.25C158.2 306.29 171.09 305.04 183.86 305.81C190.71 306.5 196.98 310.43 199.06 317.25C201.32 325.27 197.7 334.86 192.82 341.33C184.97 351.39 172.57 356.5 159.94 356.47C141.81 356.36 123.71 356.5 105.6 356.38C111.96 349.5 118.54 342.82 125.08 336.11C139.65 336.06 154.23 336.2 168.81 336.09C173.06 336.01 177.22 335.09 179.58 331.21C181.93 328.45 178.37 325.91 175.8 325.63C163.21 324.85 150.47 325.94 137.86 325.17C129.77 324.54 122.42 318.92 122.32 310.31C123.07 293.17 138.09 280.61 154.67 279.78Z"/><path fill="#512873" d="M217.32 279.68C238.65 279.64 259.99 279.64 281.31 279.7C274.78 286.28 268.42 293.03 261.88 299.61C255.63 299.51 249.38 299.53 243.13 299.82C237.05 318.74 230.95 337.68 224.51 356.45C217.97 356.42 211.46 356.43 204.94 356.43C211.37 337.52 217.43 318.49 223.75 299.56C215.2 299.58 206.64 299.61 198.11 299.61C204.45 292.94 210.67 286.07 217.32 279.68Z"/><path fill="#512873" d="M310.33 281.05C314.52 283.96 315.1 288.18 316.33 292.78C319.16 304.86 322.52 316.86 325.01 329.02C322.18 338.2 319.14 347.32 316.07 356.43C296.73 356.4 277.39 356.47 258.06 356.4C264.29 349.46 270.58 342.58 276.99 335.81C285.56 335.99 294.15 335.9 302.72 335.94C300.19 326.96 297.87 317.93 295.57 308.89C281.14 324.91 266.35 340.64 251.68 356.45C243.71 356.4 235.75 356.45 227.77 356.42C244.65 337.25 262.32 318.74 279.48 299.81C285.17 294.05 290.34 286.77 297.15 282.38C301.05 280.1 306.25 277.92 310.33 281.05Z"/><path fill="#7d569e" d="M354.36 279.7C367.43 279.64 380.5 279.61 393.55 279.71C400.82 279.85 407.97 281.7 412.62 287.67C416.98 293.2 416.7 300.67 414.98 307.15C410.15 324.04 393.42 336.3 376.02 336.81C364.64 337.1 353.24 336.59 341.86 337.02C339.94 343.54 337.76 349.97 335.58 356.4C329.07 356.43 322.57 356.43 316.07 356.43C319.14 347.32 322.18 338.2 325.01 329.02C326.4 325.01 327.8 321.02 329.1 317C347.05 316.76 365.04 317.11 382.99 316.86C389.72 316.95 396.81 310.31 395.34 303.37C393.04 299.21 388.91 299.72 384.78 299.53C368.04 299.63 351.3 299.56 334.57 299.6C341.24 293.04 347.48 286.02 354.36 279.7Z"/><path fill="#7d569e" d="M456.8 279.41C462.68 279.61 465.82 283.93 467 289.25C472.62 311.61 478.05 334.06 483.7 356.42C459.03 356.4 434.35 356.49 409.67 356.36C415.82 349.43 422.21 342.68 428.54 335.88C437.14 335.94 445.75 335.94 454.35 335.88C451.83 327.07 449.47 318.21 447.38 309.29C436.12 320.39 425.87 332.53 414.91 343.93C410.94 347.83 407.37 353.29 402.75 356.28C394.93 356.77 387.05 356.26 379.21 356.4C399.36 334.16 419.84 312.22 440.02 290.02C444.71 284.91 449.67 280.5 456.8 279.41Z"/><path fill="#7d569e" d="M474.06 279.68C482.4 279.64 490.77 279.66 499.11 279.66C503.62 289.94 507.89 300.3 512.39 310.57C522.91 300.16 533.52 289.78 544.25 279.61C552.59 279.71 560.92 279.61 569.24 279.71C552.94 294.7 537.15 310.22 520.91 325.26C518.61 327.52 515.57 329.88 514.51 333C511.72 340.75 509.54 348.71 506.68 356.43C500.18 356.43 493.7 356.43 487.2 356.4C489.66 348.46 492.59 340.64 494.93 332.65C495.91 329.91 494.21 327.24 493.3 324.69C486.78 309.73 480.67 294.61 474.06 279.68Z"/></svg></a><button type="button" data-pay="wal" aria-label="ادفع بالمحفظة"><svg viewBox="0 0 38.85 37.62" fill="currentColor" aria-hidden="true"><path d="M27.88,0l.41.25,5.62,11.03c-1.22-.17-2.25-.25-3.37-.19l-3.45-6.79c-.21-.36-.59-.47-.98-.28l-13.88,7.08-6.34-.04L27.34.12,27.66,0h.22Z"/><path d="M38.85,21.36v7.47c-.12.38-.41.55-.87.54l-5.46-.03c-1.61,0-2.96-1.02-3.55-2.47-.48-1.18-.48-2.440,0-3.62.59-1.45,1.94-2.46,3.55-2.46l5.46-.03c.46,0,.75.16.87.6ZM33.41,24.46c-.4.2-.45.68-.26.98.2.31.6.39.91.25.36-.18.46-.61.29-.95-.16-.32-.57-.47-.94-.28Z"/><path d="M32.56,19.39c-3.3.01-5.58,2.930-5.35,6.11.2,2.87,2.46,5.24,5.4,5.25h4.89s-.01,1.96-.01,1.96c-.14,2.66-2.34,4.91-5.07,4.91H5.04c-2.71,0-5.020-2.33-5.020-5.03V9.56C0,7.22,1.84,5.39,4.16,5.27h9.89c-.87.53-1.7.93-2.6,1.38l-7.4.04c-1.55,0-2.65,1.46-2.65,2.9s1.11,2.88,2.69,2.88l28.17.02c2.83,0,5.13,2.21,5.24,5.020v1.85s-4.93.02-4.93.02Z"/><polygon points="28.97 11.1 15.35 11.09 26.15 5.57 28.97 11.1"/></svg>محفظة</button></div></div>
-    <p class="rx in" style="animation-delay:1.25s" id="rx"></p>
   </div>
+    <p class="rx home-rx in" style="animation-delay:1.25s" id="rx"></p>
     <nav class="soc home-soc in" style="animation-delay:1.35s" aria-label="صفحاتنا"><a href="https://www.instagram.com/gor3adrinks" aria-label="إنستجرام @gor3adrinks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a><a href="https://www.tiktok.com/@gor3a.drinks" aria-label="تيك توك @gor3a.drinks"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.4v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V8.9a6.4 6.4 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.6 1.5V6.7a4.6 4.6 0 0 1-4.6-4.7z"/></svg></a><a href="https://www.facebook.com/gor3aDrinks" aria-label="فيسبوك جرعة"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.4V14h2.8v8z"/></svg></a></nav>
 </section>
 
@@ -306,7 +314,7 @@ a.w{color:inherit;display:block;text-decoration:none}
           <path d="M47 46h26M47 56h18" stroke="#F6EBD3" stroke-width="4" stroke-linecap="round"/><rect class="kc-type" x="47" y="64" width="26" height="12" rx="6" fill="#F26A21"/></g>
           <g transform="translate(78 18)"><g class="kc-pop"><path d="M0 14a14 14 0 1 1 8 12.6L0 30z" fill="#FDB617" stroke="#023a32" stroke-width="3.5" stroke-linejoin="round"/><path d="M8 14l4 4 8-8" stroke="#023a32" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g>
         </svg>
-        <div><h2>سجّل رقمك</h2><p>مرة واحدة من هنا، أو قول رقمك للكاشير. <b>وخد أول ختم هدية.</b></p></div>
+        <div><h2>سجّل رقمك</h2><p>وخد أول ختم هدية</p></div>
       </li>
       <li>
         <svg viewBox="0 0 120 120" aria-hidden="true">
@@ -319,7 +327,7 @@ a.w{color:inherit;display:block;text-decoration:none}
           <g transform="rotate(-14 92 82)"><g class="kc-stamp"><circle cx="92" cy="82" r="17" fill="#F26A21" stroke="#023a32" stroke-width="4"/><path d="M84 82l6 6 10-11" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g>
           <path class="kc-lines" d="M14 40l8 4M12 56h9M16 70l7-3" stroke="#F6EBD3" stroke-width="3.5" stroke-linecap="round"/>
         </svg>
-        <div><h2>كل مشروب = ختم</h2><p>أي مشروب من <b>35 ج</b> وطالع، لحد 3 أختام في الطلب.</p></div>
+        <div><h2>كل مشروب = ختم</h2><p>من 35 ج وطالع</p></div>
       </li>
       <li>
         <svg viewBox="0 0 120 120" aria-hidden="true">
@@ -332,7 +340,7 @@ a.w{color:inherit;display:block;text-decoration:none}
           <path d="M62 64c-5-10-17-10-15-2 1 4 10 3 15 2zM62 64c5-10 17-10 15-2-1 4-10 3-15 2z" fill="#F26A21" stroke="#023a32" stroke-width="3" stroke-linejoin="round"/></g>
           <path class="kc-twinkle" d="M96 80l3-7 3 7 7 3-7 3-3 7-3-7-7-3zM22 86l2-5 2 5 5 2-5 2-2 5-2-5-5-2z" fill="#FDB617"/>
         </svg>
-        <div><h2>7 أختام = كوباية هدية</h2><p>الهدية لحد <b>55 ج</b>، ولو اخترت أغلى تدفع الفرق بس. <b>والأختام ما بتنتهيش.</b></p></div>
+        <div><h2>7 أختام = هدية</h2><p>الكوباية الـ8 علينا</p></div>
       </li>
       <li>
         <svg viewBox="0 0 120 120" aria-hidden="true">
@@ -346,9 +354,10 @@ a.w{color:inherit;display:block;text-decoration:none}
           <path d="M14 108h92" stroke="#023a32" stroke-width="4" stroke-linecap="round"/>
           <path class="kc-twinkle" d="M18 36l4 2M100 32l-4 3M104 52h-5M14 54h5" stroke="#FDB617" stroke-width="3.5" stroke-linecap="round"/>
         </svg>
-        <div><h2>عيد ميلادك علينا</h2><p>كوباية هدية <b>طول أسبوع ميلادك</b>، مرة في السنة (للكروت اللي عدّى عليها شهر).</p></div>
+        <div><h2>عيد ميلادك</h2><p>كوباية هدية في أسبوعه</p></div>
       </li>
     </ol>
+    <p class="kc-small">الهدية لحد 55 ج · والأختام ما بتنتهيش</p>
 
     <form class="kc-form" id="kcform" novalidate>
       <h2>اعمل كارتك دلوقتي</h2>
