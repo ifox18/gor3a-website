@@ -408,7 +408,7 @@ payCopy.addEventListener('click',async()=>{payCopy.textContent=await copyText(do
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ar=n=>String(n);
 const rx=document.getElementById('rx');
-rx.innerHTML='<b>روشتة النهارده:</b> '+esc(RX[Math.floor(Math.random()*RX.length)]);
+rx.innerHTML='<b>روشتة انهارده:</b> '+esc(RX[Math.floor(Math.random()*RX.length)]);
 const list=(items,off)=>'<ul class="items">'+items.map((it,i)=>`<li style="animation-delay:${(off+i)*28}ms"><span class="n">${esc(it[0])}</span><span class="d"></span><span class="p">${ar(it[1])}<small>ج</small></span></li>`).join('')+'</ul>';
 const steam='<svg class="steam" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M14 56c-8-10 8-14 0-26s8-16 0-26"/><path d="M30 56c-8-10 8-14 0-26s8-16 0-26"/><path d="M46 56c-8-10 8-14 0-26s8-16 0-26"/></svg>';
 const cup='<svg class="cupico" viewBox="0 0 120 140" aria-hidden="true"><path d="M22 40h76l-9 92H31z" fill="#C9A273"/><path d="M27 70h66l-3 34H30z" fill="#005246"/><path d="M16 30h88v12H16z" rx="4" fill="#005246"/><path d="M24 22h72l6 8H18z" fill="#00382f"/><circle cx="60" cy="87" r="9" fill="none" stroke="#F26A21" stroke-width="5"/></svg>';
