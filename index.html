@@ -292,7 +292,6 @@ body:not(.can-order) .cartbar{display:none}
 .ochips button[aria-pressed=true],.opays button[aria-pressed=true]{background:#023a32;border-color:#023a32;color:#fff}
 .onote{margin:4px 0 0;font-size:13px;color:#3d5c55}
 .oprepay{display:grid;gap:8px;padding:12px;border-radius:14px;background:#fff6dc;border:2px dashed #e0b04b}.oprepay p{margin:0;font-weight:700}.oprepay small{color:#6b5a2a}
-.ocopy{margin-inline-start:6px;padding:4px 12px;border-radius:999px;border:0;background:var(--or);color:#fff;font:700 14px Tahoma,sans-serif;cursor:pointer}
 .tw{text-align:center}.tw-l{margin:8px 0 0;color:var(--soft)}.tw-no{margin:0;font:800 86px/1 'Baloo Bhaijaan 2',Tahoma,sans-serif;color:var(--ye)}
 .tw-st{margin:6px 0 14px;font-size:21px;font-weight:800;color:var(--ink)}
 .tw-steps{list-style:none;display:flex;justify-content:space-between;gap:4px;padding:0;margin:0 0 18px;counter-reset:s}
@@ -302,6 +301,10 @@ body:not(.can-order) .cartbar{display:none}
 .tw-steps li.now{color:var(--ye)}.tw-steps li.now::before{background:var(--ye);border-color:var(--ye);color:#3a2a00;animation:cdpill 1.4s ease-in-out infinite}
 .tw.bad .tw-st{color:#ffb39a}.tw.bad .tw-steps{display:none}
 .tw-items{text-align:start;margin-top:8px}
+.opaybtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:999px;border:0;background:var(--or);color:#fff;font:800 18px 'Baloo Bhaijaan 2',Tahoma,sans-serif;text-decoration:none;box-shadow:0 5px 0 #b8480f;cursor:pointer}
+.opaybtn[hidden]{display:none}.opaybtn bdi{font-variant-numeric:tabular-nums}
+.owaldone{color:#0d6b4c!important;font-weight:700}
+.tw-pay{text-align:start;margin-bottom:12px;color:#023a32}
 .cartbar[hidden],.orderbar[hidden],#tnew[hidden],.oprepay[hidden]{display:none}
 </style>
 </head>
@@ -481,10 +484,13 @@ body:not(.can-order) .cartbar{display:none}
       <label>رقم موبايلك<input id="ophone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" dir="ltr" required placeholder="01xxxxxxxxx"></label>
       <fieldset><legend>هتوصل امتى؟</legend><div class="ochips" id="oarrive"></div></fieldset>
       <fieldset><legend>هتدفع ازاي؟</legend><div class="opays" id="opay">
-        <button type="button" data-pay="instapay">إنستاباي</button><button type="button" data-pay="wallet">محفظة</button><button type="button" data-pay="cash">كاش عند الاستلام</button></div>
+        <button type="button" data-opay="instapay">إنستاباي</button><button type="button" data-opay="wallet">محفظة</button><button type="button" data-opay="cash">كاش عند الاستلام</button></div>
         <p class="onote" id="opaynote">الطلبات المدفوعة مقدم بتتحضّر الأول ⚡</p></fieldset>
       <div class="oprepay" id="oprepay" hidden>
-        <p>حوّل <b id="oamount"></b> على <bdi id="otarget" dir="ltr"></bdi> <button type="button" class="ocopy" id="ocopy">نسخ</button></p>
+        <p>حوّل <b id="oamount"></b> وبعدين ابعت الطلب</p>
+        <a class="opaybtn" data-ipa href="https://ipn.eg/C/Q/fouadnabil14/instapay?ISIGN=23052603MEYCIQCQ/GGwGnbqNNh9NbVY1zjxRVy93IddkZZxaSN1EuuMNgIhAKaCoRGMSlKoJavf08xfvJ95HFe6sHAsv5hQ4ffWA5BV" target="_blank" rel="noopener">افتح إنستاباي وحوّل ←</a>
+        <button type="button" class="opaybtn" data-wal>انسخ رقم المحفظة <bdi dir="ltr">01023469296</bdi></button>
+        <small class="owaldone" hidden>الرقم اتنسخ ✓ افتح محفظتك (فودافون كاش، اتصالات كاش، أورنج كاش…) والزقه وحوّل</small>
         <label>الاسم أو الرقم اللي هتحوّل منه<input id="oref" maxlength="40" placeholder="عشان نعرف التحويل بتاعك"></label>
         <small>هنأكد طلبك أول ما التحويل يوصلنا. لو ما وصلش في 15 دقيقة الطلب بيتلغي.</small>
       </div>
@@ -501,6 +507,7 @@ body:not(.can-order) .cartbar{display:none}
     <p class="tw-l">رقم طلبك</p><p class="tw-no" id="tno">—</p>
     <p class="tw-st" id="tst"></p>
     <ol class="tw-steps" id="tsteps"><li data-s="new">استلمنا</li><li data-s="ok">مؤكد</li><li data-s="preparing">بنحضّر</li><li data-s="ready">جاهز</li><li data-s="picked_up">اتسلّم</li></ol>
+    <div class="oprepay tw-pay" id="tpay" hidden><p>لسه ما حوّلتش؟ حوّل <b id="tamount"></b></p><a class="opaybtn" data-ipa href="https://ipn.eg/C/Q/fouadnabil14/instapay?ISIGN=23052603MEYCIQCQ/GGwGnbqNNh9NbVY1zjxRVy93IddkZZxaSN1EuuMNgIhAKaCoRGMSlKoJavf08xfvJ95HFe6sHAsv5hQ4ffWA5BV" target="_blank" rel="noopener">افتح إنستاباي وحوّل ←</a><button type="button" class="opaybtn" data-wal>انسخ رقم المحفظة <bdi dir="ltr">01023469296</bdi></button><small class="owaldone" hidden>الرقم اتنسخ ✓ افتح محفظتك والزقه وحوّل</small></div>
     <ul class="olines tw-items" id="titems"></ul>
     <p class="ototal">الإجمالي <b id="ttotal"></b><small>ج</small></p>
     <a class="cta" href="#menu" id="tnew" hidden>اطلب تاني</a>
@@ -623,14 +630,16 @@ function renderOrder(){if(!CART.size||!canOrder()){location.hash='#menu';return}
  const ul=document.getElementById('olines');ul.innerHTML=[...CART].map(([id,q])=>{const it=ITEMS.get(id);return it?`<li><span class="on">${esc(it.name)}</span><span class="qty"><button type="button" data-q="${id}" data-d="-1" aria-label="أقل">−</button><b>${q}</b><button type="button" data-q="${id}" data-d="1" aria-label="أكتر">+</button></span><span class="op">${it.price*q} ج</span></li>`:''}).join('');
  document.getElementById('ototal').textContent=cartTotal();
  document.getElementById('oarrive').innerHTML=ARRIVE.map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===oArrive}">بعد ${m} دقيقة</button>`).join('');
- document.querySelectorAll('#opay [data-pay]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pay===oPay));
- const pre=oPay!=='cash';document.getElementById('oprepay').hidden=!pre;document.getElementById('oamount').textContent=cartTotal()+' ج';document.getElementById('otarget').textContent=oPay==='wallet'?OSET.wallet_number:OSET.instapay_address;
+ document.querySelectorAll('#opay [data-opay]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.opay===oPay));
+ const pre=oPay!=='cash';document.getElementById('oprepay').hidden=!pre;document.getElementById('oamount').textContent=cartTotal()+' ج';showPayWay(document.getElementById('oprepay'),oPay);
  document.getElementById('opaynote').textContent=pre?'الطلبات المدفوعة مقدم بتتحضّر الأول ⚡':'الكاش لحد '+(OSET.cash_limit||300)+' ج، وادفع لما تستلم';
  try{const me=JSON.parse(localStorage.getItem('g-me')||'{}');const n=document.getElementById('oname'),p=document.getElementById('ophone');if(!n.value&&me.n)n.value=me.n;if(!p.value&&me.p)p.value=me.p}catch(e){}}
 document.getElementById('olines').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const id=+b.dataset.q,n=(CART.get(id)||0)+(+b.dataset.d);if(n<=0)CART.delete(id);else CART.set(id,Math.min(10,n));saveCart();if(!CART.size){location.hash='#menu';redraw();return}renderOrder()});
 document.getElementById('oarrive').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){oArrive=+b.dataset.m;renderOrder()}});
-document.getElementById('opay').addEventListener('click',e=>{const b=e.target.closest('[data-pay]');if(b){oPay=b.dataset.pay;renderOrder()}});
-document.getElementById('ocopy').addEventListener('click',async e=>{e.target.textContent=await copyText(document.getElementById('otarget').textContent)?'اتنسخ ✓':'انسخه بإيدك'});
+document.getElementById('opay').addEventListener('click',e=>{const b=e.target.closest('[data-opay]');if(b){oPay=b.dataset.opay;renderOrder()}});
+function showPayWay(box,way){box.querySelector('[data-ipa]').hidden=way!=='instapay';box.querySelector('[data-wal]').hidden=way!=='wallet';box.querySelector('.owaldone').hidden=true}
+document.querySelectorAll('#order [data-ipa],#track [data-ipa]').forEach(a=>a.addEventListener('click',e=>{if(!phone){e.preventDefault();openPay('ipa',a,false)}}));
+document.querySelectorAll('#order [data-wal],#track [data-wal]').forEach(b=>b.addEventListener('click',async()=>{const ok=await copyText(OSET?.wallet_number||PAY.wal[2]);const n=b.parentElement.querySelector('.owaldone');n.textContent=ok?n.textContent:'انسخ الرقم بإيدك: '+(OSET?.wallet_number||PAY.wal[2]);n.hidden=false}));
 document.getElementById('oform').addEventListener('submit',async e=>{e.preventDefault();const err=document.getElementById('oerr'),send=document.getElementById('osend'),fail=t=>{err.textContent=t;err.hidden=false;err.scrollIntoView({block:'center',behavior:'smooth'})};err.hidden=true;
  const name=document.getElementById('oname').value.trim(),phone=document.getElementById('ophone').value.replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-1632)).replace(/\D/g,'').replace(/^20(?=1)/,''),ref=document.getElementById('oref').value.trim();
  if(name.length<2)return fail('اكتب اسمك');if(!/^01[0125]\d{8}$/.test(phone))return fail('رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 01');if(oPay!=='cash'&&ref.length<2)return fail('اكتب الاسم أو الرقم اللي هتحوّل منه');
@@ -650,6 +659,7 @@ async function startTrack(){clearTimeout(trackTimer);const o=myOrder();if(!o){lo
   document.querySelector('#track .tw').classList.toggle('bad',bad);
   const at=ORDER_STEPS[d.status]??0;document.querySelectorAll('#tsteps li').forEach((li,i)=>{li.className=i<at||d.status==='picked_up'?'done':i===at?'now':''});
   document.getElementById('titems').innerHTML=d.items.map(l=>`<li><span class="on">${l.qty}× ${esc(l.name)}</span><span class="op">${l.price*l.qty} ج</span></li>`).join('');document.getElementById('ttotal').textContent=d.total;
+  const tp=document.getElementById('tpay');tp.hidden=!(d.status==='new'&&d.payment_method!=='cash');if(!tp.hidden){document.getElementById('tamount').textContent=d.total+' ج';showPayWay(tp,d.payment_method)}
   const over=bad||d.status==='picked_up';document.getElementById('tnew').hidden=!over;
   if(d.status==='ready'){document.title='✅ طلبك جاهز — جرعة';try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
   if(over){try{localStorage.removeItem('g-order')}catch(e){}}else if(location.hash==='#track')trackTimer=setTimeout(startTrack,10000);
