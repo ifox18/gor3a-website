@@ -272,6 +272,37 @@ body.gsoon .cd-fx{display:block}
 @keyframes cdmark{0%,100%{transform:translateY(0) rotate(0)}12%{transform:translateY(-16px) rotate(-10deg)}24%{transform:translateY(0) rotate(8deg) scale(1.04,.96)}32%{transform:rotate(-4deg)}40%{transform:rotate(0)}60%{transform:rotate(360deg)}}
 @keyframes cdbub{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.5}100%{transform:translateY(-110vh) scale(1.1);opacity:0}}
 @media(prefers-reduced-motion:reduce){.cd-pill,.cd-pill i,.cd-n.tick,body.gsoon .mark img,.cd-fx b,.cd-done{animation:none}}
+
+/* ===== online ordering ===== */
+.add{flex:none;width:38px;height:38px;margin-inline-start:8px;border-radius:50%;border:2px solid var(--or);background:transparent;color:var(--or);font:800 22px/1 'Baloo Bhaijaan 2',Tahoma,sans-serif;display:grid;place-items:center;cursor:pointer}
+.add.has{background:var(--or);color:#fff;font-size:17px}
+.add:active{scale:.9}
+.cartbar{position:fixed;z-index:30;left:50%;translate:-50% 0;bottom:max(14px,env(safe-area-inset-bottom));width:min(92vw,440px);min-height:60px;display:flex;align-items:center;gap:12px;padding:8px 18px;border:0;border-radius:999px;background:var(--or);color:#fff;font:800 19px 'Baloo Bhaijaan 2',Tahoma,sans-serif;box-shadow:0 8px 0 #b8480f,0 14px 26px rgba(0,0,0,.3);cursor:pointer}
+.cartbar span:nth-child(2){flex:1;text-align:start}.cb-n{min-width:30px;height:30px;border-radius:50%;background:#fff;color:var(--or);display:grid;place-items:center;font-size:16px}
+.orderbar{position:fixed;z-index:29;left:50%;translate:-50% 0;top:10px;max-width:92vw;padding:8px 16px;border:0;border-radius:999px;background:var(--ye);color:#3a2a00;font:800 15px 'Baloo Bhaijaan 2',Tahoma,sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.3);cursor:pointer}
+body:not(.can-order) .cartbar{display:none}
+.ow-h{margin:6px 0 10px;font-size:32px;color:var(--ink)}.ow-h small{font-size:15px;color:var(--soft);font-weight:600;margin-inline-start:6px}
+.olines{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.olines li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.olines .on{flex:1;font-weight:700}.olines .op{color:var(--ye);font-weight:800}
+.qty{display:flex;align-items:center;gap:6px}.qty button{width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);font:800 18px/1 Tahoma,sans-serif;cursor:pointer}.qty b{min-width:20px;text-align:center}
+.ototal{display:flex;align-items:baseline;gap:6px;justify-content:flex-end;margin:12px 4px 0;color:var(--ink);font-size:18px}.ototal b{font-size:28px;color:var(--ye)}
+.ochips,.opays{display:flex;flex-wrap:wrap;gap:8px}
+.ochips button,.opays button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #c9b994;background:#fff;color:#023a32;font:700 16px 'Baloo Bhaijaan 2',Tahoma,sans-serif;cursor:pointer}
+.ochips button[aria-pressed=true],.opays button[aria-pressed=true]{background:#023a32;border-color:#023a32;color:#fff}
+.onote{margin:4px 0 0;font-size:13px;color:#3d5c55}
+.oprepay{display:grid;gap:8px;padding:12px;border-radius:14px;background:#fff6dc;border:2px dashed #e0b04b}.oprepay p{margin:0;font-weight:700}.oprepay small{color:#6b5a2a}
+.ocopy{margin-inline-start:6px;padding:4px 12px;border-radius:999px;border:0;background:var(--or);color:#fff;font:700 14px Tahoma,sans-serif;cursor:pointer}
+.tw{text-align:center}.tw-l{margin:8px 0 0;color:var(--soft)}.tw-no{margin:0;font:800 86px/1 'Baloo Bhaijaan 2',Tahoma,sans-serif;color:var(--ye)}
+.tw-st{margin:6px 0 14px;font-size:21px;font-weight:800;color:var(--ink)}
+.tw-steps{list-style:none;display:flex;justify-content:space-between;gap:4px;padding:0;margin:0 0 18px;counter-reset:s}
+.tw-steps li{flex:1;display:grid;justify-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--soft)}
+.tw-steps li::before{counter-increment:s;content:counter(s);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--soft);font-weight:800}
+.tw-steps li.done{color:var(--ink)}.tw-steps li.done::before{content:"✓";background:var(--mint);border-color:var(--mint);color:#023a32}
+.tw-steps li.now{color:var(--ye)}.tw-steps li.now::before{background:var(--ye);border-color:var(--ye);color:#3a2a00;animation:cdpill 1.4s ease-in-out infinite}
+.tw.bad .tw-st{color:#ffb39a}.tw.bad .tw-steps{display:none}
+.tw-items{text-align:start;margin-top:8px}
+.cartbar[hidden],.orderbar[hidden],#tnew[hidden],.oprepay[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -438,6 +469,45 @@ body.gsoon .cd-fx{display:block}
     </div>
   </div>
 </section>
+<section id="order" class="view" aria-label="طلبك">
+  <div class="top"><div class="bar"><a class="w" href="#home" aria-label="الرئيسية"></a><span style="flex:1"></span><a class="back" href="#menu">المنيو
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div></div>
+  <div class="kc ow">
+    <h1 class="ow-h">طلبك <small>استلام من الكرفان</small></h1>
+    <ul class="olines" id="olines"></ul>
+    <p class="ototal">الإجمالي <b id="ototal">0</b><small>ج</small></p>
+    <form class="kc-form" id="oform" novalidate>
+      <label>اسمك<input id="oname" autocomplete="name" maxlength="40" required placeholder="عشان ننادي عليك"></label>
+      <label>رقم موبايلك<input id="ophone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" dir="ltr" required placeholder="01xxxxxxxxx"></label>
+      <fieldset><legend>هتوصل امتى؟</legend><div class="ochips" id="oarrive"></div></fieldset>
+      <fieldset><legend>هتدفع ازاي؟</legend><div class="opays" id="opay">
+        <button type="button" data-pay="instapay">إنستاباي</button><button type="button" data-pay="wallet">محفظة</button><button type="button" data-pay="cash">كاش عند الاستلام</button></div>
+        <p class="onote" id="opaynote">الطلبات المدفوعة مقدم بتتحضّر الأول ⚡</p></fieldset>
+      <div class="oprepay" id="oprepay" hidden>
+        <p>حوّل <b id="oamount"></b> على <bdi id="otarget" dir="ltr"></bdi> <button type="button" class="ocopy" id="ocopy">نسخ</button></p>
+        <label>الاسم أو الرقم اللي هتحوّل منه<input id="oref" maxlength="40" placeholder="عشان نعرف التحويل بتاعك"></label>
+        <small>هنأكد طلبك أول ما التحويل يوصلنا. لو ما وصلش في 15 دقيقة الطلب بيتلغي.</small>
+      </div>
+      <label class="kc-hp" aria-hidden="true">الموقع<input id="oweb" tabindex="-1" autocomplete="off"></label>
+      <p class="kc-err" id="oerr" role="alert" hidden></p>
+      <button type="submit" class="cta kc-send" id="osend">ابعت الطلب</button>
+    </form>
+  </div>
+</section>
+<section id="track" class="view" aria-label="متابعة الطلب">
+  <div class="top"><div class="bar"><a class="w" href="#home" aria-label="الرئيسية"></a><span style="flex:1"></span><a class="back" href="#menu">المنيو
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div></div>
+  <div class="kc tw" aria-live="polite">
+    <p class="tw-l">رقم طلبك</p><p class="tw-no" id="tno">—</p>
+    <p class="tw-st" id="tst"></p>
+    <ol class="tw-steps" id="tsteps"><li data-s="new">استلمنا</li><li data-s="ok">مؤكد</li><li data-s="preparing">بنحضّر</li><li data-s="ready">جاهز</li><li data-s="picked_up">اتسلّم</li></ol>
+    <ul class="olines tw-items" id="titems"></ul>
+    <p class="ototal">الإجمالي <b id="ttotal"></b><small>ج</small></p>
+    <a class="cta" href="#menu" id="tnew" hidden>اطلب تاني</a>
+  </div>
+</section>
+<button type="button" class="cartbar" id="cartbar" hidden><span class="cb-n" id="cbn">0</span><span>كمّل الطلب</span><b id="cbt">0 ج</b></button>
+<button type="button" class="orderbar" id="orderbar" hidden></button>
 <div class="sheet-bg" id="paybg" hidden></div>
 <section class="sheet" id="paysheet" role="dialog" aria-modal="true" aria-labelledby="paytitle" hidden>
   <h2 id="paytitle"></h2>
@@ -468,7 +538,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const ar=n=>String(n);
 const rx=document.getElementById('rx');
 rx.innerHTML='<b>روشتة انهارده:</b> '+esc(RX[Math.floor(Math.random()*RX.length)]);
-const list=(items,off)=>'<ul class="items">'+items.map((it,i)=>`<li style="animation-delay:${(off+i)*28}ms"><span class="n">${esc(it[0])}</span><span class="d"></span><span class="p">${ar(it[1])}<small>ج</small></span></li>`).join('')+'</ul>';
+const list=(items,off)=>'<ul class="items">'+items.map((it,i)=>`<li style="animation-delay:${(off+i)*28}ms"><span class="n">${esc(it[0])}</span><span class="d"></span><span class="p">${ar(priceOf(it[0],it[1]))}<small>ج</small></span>${addBtn(it[0])}</li>`).join('')+'</ul>';
 const steam='<svg class="steam" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M14 56c-8-10 8-14 0-26s8-16 0-26"/><path d="M30 56c-8-10 8-14 0-26s8-16 0-26"/><path d="M46 56c-8-10 8-14 0-26s8-16 0-26"/></svg>';
 const cup='<svg class="cupico" viewBox="0 0 120 140" aria-hidden="true"><path d="M22 40h76l-9 92H31z" fill="#C9A273"/><path d="M27 70h66l-3 34H30z" fill="#005246"/><path d="M16 30h88v12H16z" rx="4" fill="#005246"/><path d="M24 22h72l6 8H18z" fill="#00382f"/><circle cx="60" cy="87" r="9" fill="none" stroke="#F26A21" stroke-width="5"/></svg>';
 const panels={
@@ -495,7 +565,7 @@ const search=v=>{const n=norm(v);if(!n){setTab(cur);return}
   const st=w=>w.replace(/^ال/,'').replace(/[اهوي]+$/,'');
   const words=n.split(' ').map(st).filter(Boolean);
   const hits=ALL.filter(x=>{const hw=norm(x[0]+' '+x[2]).split(' ').map(st);return words.every(w=>hw.some(h=>h.startsWith(w)))});
-  panel.innerHTML=hits.length?'<section class="sec res"><h3>نتايج البحث<small>'+hits.length+' صنف</small></h3><ul class="items">'+hits.map((it,i)=>`<li style="animation-delay:${i*25}ms"><span class="n">${esc(it[0])}<span class="cat">${esc(it[2])}</span></span><span class="d"></span><span class="p">${it[1]}<small>ج</small></span></li>`).join('')+'</ul></section>':'<p class="empty">مفيش صنف بالاسم ده… جرّب كلمة تانية</p>'};
+  panel.innerHTML=hits.length?'<section class="sec res"><h3>نتايج البحث<small>'+hits.length+' صنف</small></h3><ul class="items">'+hits.map((it,i)=>`<li style="animation-delay:${i*25}ms"><span class="n">${esc(it[0])}<span class="cat">${esc(it[2])}</span></span><span class="d"></span><span class="p">${priceOf(it[0],it[1])}<small>ج</small></span>${addBtn(it[0])}</li>`).join('')+'</ul></section>':'<p class="empty">مفيش صنف بالاسم ده… جرّب كلمة تانية</p>'};
 q.addEventListener('input',()=>search(q.value));
 sbtn.addEventListener('click',()=>{const open=sbox.hidden;sbox.hidden=!open;sbtn.setAttribute('aria-expanded',open);if(open){q.focus()}else{q.value='';setTab(cur)}});
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -525,7 +595,71 @@ const el={};document.querySelectorAll('.cd-n').forEach(n=>el[n.dataset.u]=n);con
 const set=(u,v)=>{const n=el[u];if(n.textContent!==v){n.textContent=v;n.classList.remove('tick');void n.offsetWidth;n.classList.add('tick')}};
 const tick=()=>{let t=Math.max(0,Math.floor((OPEN_AT-Date.now())/1000));if(t<=0){document.body.classList.add('opened');return}
 set('d',String(Math.floor(t/86400)));t%=86400;set('h',p2(Math.floor(t/3600)));t%=3600;set('m',p2(Math.floor(t/60)));set('s',p2(t%60));setTimeout(tick,1000-Date.now()%1000)};tick();})();
-const route=()=>{const h=location.hash,v=h==='#menu'&&!document.body.classList.contains('gsoon')?'menu':h==='#card'?'card':'home';for(const id of ['home','menu','card'])document.getElementById(id).classList.toggle('on',id===v);window.scrollTo(0,0)};
+/* ===== online ordering: shown only when the shop switched it on (and never in countdown mode). Prices and totals come from the shop. */
+const OAPI='https://gor3a.pxladv.com/api/public';
+var LIVE=null,OSET=null,ITEMS=new Map(),CART=new Map();
+function liveItem(name){return LIVE?LIVE.get(norm(name)):null}
+function canOrder(){return !!(OSET&&OSET.online_ordering_open)&&!document.body.classList.contains('gsoon')}
+function priceOf(name,fallback){const it=liveItem(name);return it?it.price:fallback}
+function addBtn(name){const it=liveItem(name);if(!it||!canOrder())return '';const n=CART.get(it.id)||0;return `<button class="add${n?' has':''}" type="button" data-add="${it.id}" aria-label="${n?'في السلة '+n+'، ضيف كمان':'ضيف'} ${esc(name)}">${n||'+'}</button>`}
+const saveCart=()=>{try{localStorage.setItem('g-cart',JSON.stringify([...CART]))}catch(e){}};
+const cartTotal=()=>[...CART].reduce((t,[id,q])=>t+(ITEMS.get(id)?.price||0)*q,0),cartCount=()=>[...CART].reduce((t,[,q])=>t+q,0);
+function redraw(){const qv=document.getElementById('q').value;if(norm(qv))search(qv);else setTab(cur);updateBar()}
+function updateBar(){const b=document.getElementById('cartbar'),n=cartCount();b.hidden=!(canOrder()&&n&&location.hash==='#menu');document.getElementById('cbn').textContent=n;document.getElementById('cbt').textContent=cartTotal()+' ج'}
+async function loadOrdering(){if(document.body.classList.contains('gsoon'))return;
+ try{const [st,mn]=await Promise.all([fetch(OAPI+'/settings',{cache:'no-store'}).then(r=>r.json()),fetch(OAPI+'/menu',{cache:'no-store'}).then(r=>r.json())]);
+  OSET=st;ITEMS=new Map((mn.items||[]).map(i=>[i.id,i]));LIVE=new Map((mn.items||[]).filter(i=>i.available).map(i=>[norm(i.name),i]));
+  if(!CART.size){try{for(const [id,q] of JSON.parse(localStorage.getItem('g-cart')||'[]'))if(ITEMS.get(id)?.available&&q>0)CART.set(id,Math.min(10,q))}catch(e){}}
+ }catch(e){OSET=null}
+ document.body.classList.toggle('can-order',canOrder());redraw();}
+document.getElementById('panel').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const id=+b.dataset.add,n=Math.min(10,(CART.get(id)||0)+1);CART.set(id,n);saveCart();b.textContent=n;b.classList.add('has');updateBar();b.animate([{scale:1.35},{scale:1}],{duration:250})});
+document.getElementById('cartbar').addEventListener('click',()=>{location.hash='#order'});
+loadOrdering();setInterval(loadOrdering,60000);
+addEventListener('hashchange',updateBar);
+
+const ARRIVE=[5,10,15,20,30];let oArrive=10,oPay='instapay';
+const PAYNAME={instapay:'إنستاباي',wallet:'المحفظة',cash:'كاش'};
+function renderOrder(){if(!CART.size||!canOrder()){location.hash='#menu';return}
+ const ul=document.getElementById('olines');ul.innerHTML=[...CART].map(([id,q])=>{const it=ITEMS.get(id);return it?`<li><span class="on">${esc(it.name)}</span><span class="qty"><button type="button" data-q="${id}" data-d="-1" aria-label="أقل">−</button><b>${q}</b><button type="button" data-q="${id}" data-d="1" aria-label="أكتر">+</button></span><span class="op">${it.price*q} ج</span></li>`:''}).join('');
+ document.getElementById('ototal').textContent=cartTotal();
+ document.getElementById('oarrive').innerHTML=ARRIVE.map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===oArrive}">بعد ${m} دقيقة</button>`).join('');
+ document.querySelectorAll('#opay [data-pay]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pay===oPay));
+ const pre=oPay!=='cash';document.getElementById('oprepay').hidden=!pre;document.getElementById('oamount').textContent=cartTotal()+' ج';document.getElementById('otarget').textContent=oPay==='wallet'?OSET.wallet_number:OSET.instapay_address;
+ document.getElementById('opaynote').textContent=pre?'الطلبات المدفوعة مقدم بتتحضّر الأول ⚡':'الكاش لحد '+(OSET.cash_limit||300)+' ج، وادفع لما تستلم';
+ try{const me=JSON.parse(localStorage.getItem('g-me')||'{}');const n=document.getElementById('oname'),p=document.getElementById('ophone');if(!n.value&&me.n)n.value=me.n;if(!p.value&&me.p)p.value=me.p}catch(e){}}
+document.getElementById('olines').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const id=+b.dataset.q,n=(CART.get(id)||0)+(+b.dataset.d);if(n<=0)CART.delete(id);else CART.set(id,Math.min(10,n));saveCart();if(!CART.size){location.hash='#menu';redraw();return}renderOrder()});
+document.getElementById('oarrive').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){oArrive=+b.dataset.m;renderOrder()}});
+document.getElementById('opay').addEventListener('click',e=>{const b=e.target.closest('[data-pay]');if(b){oPay=b.dataset.pay;renderOrder()}});
+document.getElementById('ocopy').addEventListener('click',async e=>{e.target.textContent=await copyText(document.getElementById('otarget').textContent)?'اتنسخ ✓':'انسخه بإيدك'});
+document.getElementById('oform').addEventListener('submit',async e=>{e.preventDefault();const err=document.getElementById('oerr'),send=document.getElementById('osend'),fail=t=>{err.textContent=t;err.hidden=false;err.scrollIntoView({block:'center',behavior:'smooth'})};err.hidden=true;
+ const name=document.getElementById('oname').value.trim(),phone=document.getElementById('ophone').value.replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-1632)).replace(/\D/g,'').replace(/^20(?=1)/,''),ref=document.getElementById('oref').value.trim();
+ if(name.length<2)return fail('اكتب اسمك');if(!/^01[0125]\d{8}$/.test(phone))return fail('رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 01');if(oPay!=='cash'&&ref.length<2)return fail('اكتب الاسم أو الرقم اللي هتحوّل منه');
+ send.disabled=true;send.textContent='بنبعت…';
+ try{const r=await fetch(OAPI+'/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({customer_name:name,phone,arrive_in_min:oArrive,payment_method:oPay,payer_ref:oPay==='cash'?null:ref,items:[...CART].map(([item_id,qty])=>({item_id,qty})),website:document.getElementById('oweb').value})});
+  const d=await r.json().catch(()=>({}));if(!r.ok){if(d.code==='item_unavailable'||d.code==='closed')loadOrdering();return fail(d.error||'تعذر إرسال الطلب، جرّب تاني')}
+  try{localStorage.setItem('g-me',JSON.stringify({n:name,p:phone}));localStorage.setItem('g-order',JSON.stringify({t:d.token,no:d.order_no,at:Date.now()}))}catch(x){}
+  CART.clear();saveCart();location.hash='#track';
+ }catch(x){fail('النت فصل، جرّب تاني')}finally{send.disabled=false;send.textContent='ابعت الطلب'}});
+
+const ORDER_STEPS={new:0,paid:1,confirmed:1,preparing:2,ready:3,picked_up:4};let trackTimer=null;
+const myOrder=()=>{try{return JSON.parse(localStorage.getItem('g-order')||'null')}catch(e){return null}};
+async function startTrack(){clearTimeout(trackTimer);const o=myOrder();if(!o){location.hash='#menu';return}
+ try{const r=await fetch(OAPI+'/orders/'+encodeURIComponent(o.t),{cache:'no-store'});const d=await r.json();if(!r.ok)throw Error(d.error);
+  document.getElementById('tno').textContent=d.order_no;const bad=['rejected','no_show'].includes(d.status);
+  document.getElementById('tst').textContent=d.status_text+(d.reject_reason?': '+d.reject_reason:'')+(d.status==='new'&&d.payment_method!=='cash'?' — هنأكد أول ما التحويل يوصل':'');
+  document.querySelector('#track .tw').classList.toggle('bad',bad);
+  const at=ORDER_STEPS[d.status]??0;document.querySelectorAll('#tsteps li').forEach((li,i)=>{li.className=i<at||d.status==='picked_up'?'done':i===at?'now':''});
+  document.getElementById('titems').innerHTML=d.items.map(l=>`<li><span class="on">${l.qty}× ${esc(l.name)}</span><span class="op">${l.price*l.qty} ج</span></li>`).join('');document.getElementById('ttotal').textContent=d.total;
+  const over=bad||d.status==='picked_up';document.getElementById('tnew').hidden=!over;
+  if(d.status==='ready'){document.title='✅ طلبك جاهز — جرعة';try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
+  if(over){try{localStorage.removeItem('g-order')}catch(e){}}else if(location.hash==='#track')trackTimer=setTimeout(startTrack,10000);
+ }catch(e){document.getElementById('tst').textContent='مش قادرين نوصل لطلبك دلوقتي… هنحاول تاني';if(location.hash==='#track')trackTimer=setTimeout(startTrack,15000)}
+ showOrderBar()}
+function showOrderBar(){const o=myOrder(),b=document.getElementById('orderbar');b.hidden=!o||location.hash==='#track'||document.body.classList.contains('gsoon');if(o)b.textContent='عندك طلب شغال رقم '+o.no+' — تابعه'}
+document.getElementById('orderbar').addEventListener('click',()=>{location.hash='#track'});
+addEventListener('hashchange',showOrderBar);showOrderBar();
+document.querySelectorAll('#order .w,#track .w').forEach(w=>{w.innerHTML=document.querySelector('#menu .w').innerHTML});
+const route=()=>{const h=location.hash,soon=document.body.classList.contains('gsoon'),v=!soon&&['#menu','#order','#track'].includes(h)?h.slice(1):h==='#card'?'card':'home';if(v==='order')renderOrder();if(v==='track')startTrack();for(const id of ['home','menu','card','order','track'])document.getElementById(id).classList.toggle('on',id===v);window.scrollTo(0,0)};
 window.addEventListener('hashchange',route);route();
 // كارت جرعة sign-up: posted to the shop's admin server, which hands it to the cashier program on its next sync.
 const CARD_API='https://gor3a.pxladv.com/api/public/card';
